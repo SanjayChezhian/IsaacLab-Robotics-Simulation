@@ -1,0 +1,46 @@
+algorithm:
+  name: "PPO"
+  clip_ratio: 0.2
+  value_loss_coef: 0.5
+  entropy_loss_coef: 0.01
+  max_grad_norm: 0.5
+
+env:
+  name: "go2_base"
+  num_envs: 1
+  env_spacing: 2.0
+  episode_length: 1000
+
+policy:
+  init_noise_std: 1.0
+  actor_hidden_dims: [256, 256]
+  critic_hidden_dims: [256, 256]
+  activation: "elu"
+  adaptive_std: false
+  separate: false
+  std_activation: "softplus"
+  fixed_std: true
+  log_std_init: -1.0
+
+training:
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  learning_rate: 0.0003
+  schedule: "adaptive"
+  gamma: 0.99
+  lam: 0.95
+  desired_kl: 0.01
+  max_grad_norm: 1.0
+  entropy_coef: 0.0
+  value_loss_coef: 1.0
+  log_interval: 10
+  save_interval: 2000
+  max_iterations: 20000
+  init_noise_std: 1.0
+  seed: 42
+
+logging:
+  log_dir: "logs/rsl_rl"
+  checkpoint_frequency: 500
+  save_best_model: true
+  log_level: "INFO"

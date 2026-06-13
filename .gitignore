@@ -1,0 +1,14 @@
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+testenv/
+testenv/**
+.venv/
+venv/
+env/
+.env/
+.cache/
+
+.github/workflows/
